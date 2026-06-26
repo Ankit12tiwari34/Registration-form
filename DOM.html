@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Form</title>
+
+    <style>
+        body{
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        input, textarea{
+            width: 250px;
+            padding: 10px;
+            border: 2px solid blue;
+            border-radius: 5px;
+        }
+
+        button{
+            background-color: green;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: darkgreen;
+        }
+
+        h2{
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+
+    <input id="name" type="text" placeholder="Enter your name">
+
+    <br><br>
+
+    <textarea id="message" rows="4" cols="30"
+    placeholder="Write something here"></textarea>
+
+    <br><br>
+
+    <button onclick="myFunction()">Click Me</button>
+
+    <h2 id="result"></h2>
+
+    <script>
+        function myFunction() {
+            let name = document.getElementById("name").value;
+
+            document.getElementById("result").innerHTML =
+            "Hello, " + name + "!";
+        }
+    </script>
+
+</body>
+</html>

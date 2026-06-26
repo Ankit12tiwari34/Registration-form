@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Resume</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px gray;
+}
+
+.header{
+    text-align:center;
+}
+
+.profile{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+}
+
+.logo{
+    width:80px;
+}
+
+.skills img{
+    width:50px;
+    margin:10px;
+}
+
+.social img{
+    width:40px;
+    margin:10px;
+}
+
+.project img{
+    width:200px;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <img id="profilePic" class="profile">
+        <h2 id="name"></h2>
+        <p id="course"></p>
+
+        <img id="collegeLogo" class="logo">
+        <h3 id="college"></h3>
+    </div>
+
+    <h3>Skills</h3>
+    <div id="skills" class="skills"></div>
+
+    <h3>Social Media</h3>
+    <div id="social" class="social"></div>
+
+    <h3>Project</h3>
+    <div id="project" class="project"></div>
+
+</div>
+
+<script>
+
+const resume = {
+    name: "Varun Tiwari",
+    course: "BCA Student",
+    college: "ABC College",
+    profilePic: "https://via.placeholder.com/120",
+    collegeLogo: "https://via.placeholder.com/80",
+
+    skills: [
+        "https://cdn-icons-png.flaticon.com/512/732/732212.png",
+        "https://cdn-icons-png.flaticon.com/512/5968/5968267.png",
+        "https://cdn-icons-png.flaticon.com/512/5968/5968292.png"
+    ],
+
+    social: [
+        "https://cdn-icons-png.flaticon.com/512/733/733547.png",
+        "https://cdn-icons-png.flaticon.com/512/174/174857.png"
+    ],
+
+    projectImage:
+    "https://via.placeholder.com/200x120"
+};
+
+document.getElementById("name").innerHTML = resume.name;
+document.getElementById("course").innerHTML = resume.course;
+document.getElementById("college").innerHTML = resume.college;
+
+document.getElementById("profilePic").src =
+resume.profilePic;
+
+document.getElementById("collegeLogo").src =
+resume.collegeLogo;
+
+resume.skills.forEach(skill=>{
+    document.getElementById("skills").innerHTML +=
+    <img src="${skill}">;
+});
+
+resume.social.forEach(icon=>{
+    document.getElementById("social").innerHTML +=
+    <img src="${icon}">;
+});
+
+document.getElementById("project").innerHTML =
+<img src="${resume.projectImage}">;
+
+</script>
+
+</body>
+</html>
